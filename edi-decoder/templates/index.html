@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDI File Decoder</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="6" fill="#2563eb"/>
+          <path d="M6 9h16M6 14h10M6 19h13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>EDI Decoder</span>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-x12">X12</span>
+        <span class="badge badge-edifact">EDIFACT</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Input Panel -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <h2>Input</h2>
+        <div class="tab-group" role="tablist">
+          <button class="tab active" data-tab="paste" role="tab" aria-selected="true">Paste EDI</button>
+          <button class="tab" data-tab="upload" role="tab" aria-selected="false">Upload File</button>
+          <button class="tab" data-tab="sample" role="tab" aria-selected="false">Samples</button>
+        </div>
+      </div>
+
+      <!-- Paste tab -->
+      <div class="tab-content active" id="tab-paste">
+        <textarea
+          id="edi-input"
+          class="edi-textarea"
+          spellcheck="false"
+          placeholder="Paste your EDI content here…&#10;&#10;Supported formats:&#10;  • X12 (starts with ISA segment)&#10;  • EDIFACT (starts with UNA or UNB segment)"
+        ></textarea>
+      </div>
+
+      <!-- Upload tab -->
+      <div class="tab-content" id="tab-upload">
+        <div class="drop-zone" id="drop-zone">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M20 8v16M13 15l7-7 7 7" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 28h24" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p>Drag &amp; drop an EDI file here</p>
+          <p class="drop-sub">or</p>
+          <label class="btn btn-secondary" for="file-input">Browse file</label>
+          <input type="file" id="file-input" accept=".edi,.x12,.txt,.dat" hidden />
+          <p id="file-name" class="file-name"></p>
+        </div>
+      </div>
+
+      <!-- Samples tab -->
+      <div class="tab-content" id="tab-sample">
+        <div class="sample-list" id="sample-list">
+          <p class="loading-text">Loading samples…</p>
+        </div>
+      </div>
+
+      <div class="input-footer">
+        <button class="btn btn-primary" id="decode-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Decode
+        </button>
+        <button class="btn btn-ghost" id="clear-btn">Clear</button>
+      </div>
+    </section>
+
+    <!-- Output Panel -->
+    <section class="panel output-panel">
+      <div class="panel-header">
+        <h2>Decoded Output</h2>
+        <div class="output-actions" id="output-actions" style="display:none">
+          <button class="btn btn-ghost btn-sm" id="expand-all-btn">Expand all</button>
+          <button class="btn btn-ghost btn-sm" id="collapse-all-btn">Collapse all</button>
+          <button class="btn btn-ghost btn-sm" id="copy-json-btn">Copy JSON</button>
+        </div>
+      </div>
+
+      <div id="output-area">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect x="8" y="6" width="32" height="36" rx="4" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M16 16h16M16 22h12M16 28h8" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p>Decoded EDI will appear here</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
